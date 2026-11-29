@@ -695,6 +695,7 @@ function ntGoalK(){const g=ntLd('nt_journal:goals'),m=ntLd('newtrition_selfcoach
 function ntHasPlan(){const p=ntLd('nt_plan:v1');return !!(p&&p.nt_plan===1&&Array.isArray(p.days)&&p.days.some(d=>d&&d.meals&&Object.keys(d.meals).some(k=>Array.isArray(d.meals[k])&&d.meals[k].length)))}
 function ntGenCardHTML(){const k=ntGoalK();if(!k||ntHasPlan()||safeRisk().length)return '';
   return '<div class="ntcard"><h2>جهّز أسبوعك تلقائيًا 📅</h2><p>عندك هدف '+ntAr(k)+' سعرة. نجهّزلك 7 أيام وجبات من الوصفات المصرية وقائمة تسوق جاهزة، وتعدّل فيها براحتك.</p><div class="acts"><button class="pr" data-gen="1">جهّز خطتي</button></div></div>'}
+async function ntPlanTab(){for(let i=0;i<80;i++){try{const d=frames['my-week'].contentWindow.document,bt=d.readyState==='complete'?d.querySelector('#tabs [data-t="pl"]'):null;if(bt){await new Promise(r=>setTimeout(r,250));bt.click();return}}catch(e){}await new Promise(r=>setTimeout(r,100))}}
 async function ntGenOpen(){
   const R=safeRisk();
   if(R.length){await ntAlert('إجاباتك بتقول إن ليك حالة خاصة ('+R.map(x=>SAFE_MSG[x]).join('، ')+'). عشان كده مش هنجهّز خطة سعرات تلقائية. كلّم الدكتور أو طبيب مختص الأول وهو يظبطلك الخطة المناسبة.','مش هينفع تلقائيًا');return}
@@ -716,7 +717,7 @@ async function ntGenOpen(){
       const plan=ntGenPlan(rec,K,{veg:d==='veg',vegan:d==='vegan',gf:d==='gf',ex:ex});
       localStorage.setItem('nt_plan:v1',JSON.stringify(plan));ntEv('plan_generated',{k:K,d:d||'std'});
       if(frames['my-week']){frames['my-week'].remove();delete frames['my-week']}
-      close();ntToast('الخطة جاهزة ✓ راجعها وعدّل اللي تحبه');go('my-week');
+      close();ntToast('الخطة جاهزة ✓ راجعها وعدّل اللي تحبه');go('my-week');ntPlanTab();
     }catch(e){b.disabled=false;b.textContent='جهّز الخطة';er.textContent=String(e.message||e).slice(0,160)}}}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-gen]'))ntGenOpen()});
 
