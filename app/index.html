@@ -220,6 +220,34 @@ html.dk{filter:invert(1) hue-rotate(180deg);background:#fff}html.dk img,html.dk 
 #ntWa.on{display:flex}#ntWa svg{width:26px;height:26px;fill:#fff}
 @media(max-width:860px){#ntWa{bottom:calc(76px + env(safe-area-inset-bottom))}}
 </style>
+<style>
+#ntgen{position:fixed;inset:0;background:rgba(6,35,28,.55);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
+#ntgen.on{display:flex}
+#ntgen .gb{background:#fff;border-radius:18px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+#ntgen h2{margin:0 0 6px;font-size:19px}#ntgen p{margin:4px 0 10px;font-size:14px;color:var(--gray)}
+#ntgen label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+#ntgen input,#ntgen select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff}
+#ntgen .gbt{display:flex;gap:8px;margin-top:16px}#ntgen .gbt button{flex:1;font:inherit;font-size:15px;padding:11px;border-radius:12px;border:1px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
+#ntgen .gbt .pr{background:var(--green);color:#fff}#ntgen .er{color:#B3402F;font-size:13.5px;margin-top:8px}
+</style>
+<style>
+#ntchat{position:fixed;inset:0;background:#F4F8F2;z-index:75;display:none;flex-direction:column}
+#ntchat.on{display:flex}
+#ntchat .ch{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0E3B2E;color:#fff}
+#ntchat .ch b{flex:1;font-size:16px}#ntchat .ch button{font:inherit;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#ntchat .cn{font-size:12.5px;color:#5C6B63;padding:8px 14px;background:#fff;border-bottom:1px solid var(--rule)}
+#ntchat .cm{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+#ntchat .mb{max-width:86%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+#ntchat .mb.u{align-self:flex-start;background:#3F7D2C;color:#fff;border-end-start-radius:4px}
+#ntchat .mb.a{align-self:flex-end;background:#fff;border:1px solid var(--rule);border-end-end-radius:4px}
+#ntchat .mb.c{align-self:stretch;max-width:100%;background:#FFF4E0;border:1px solid #F0D9A8}
+#ntchat .qk{display:flex;gap:8px;flex-wrap:wrap}#ntchat .qk button{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
+#ntchat form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--rule)}
+#ntchat textarea{flex:1;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;resize:none;max-height:110px}
+#ntchat form button{font:inherit;font-size:15px;padding:0 16px;border-radius:12px;border:0;background:var(--green);color:#fff;cursor:pointer}
+#ntchat form button:disabled{opacity:.5}
+.ntdot{display:inline-block;animation:ntb 1s infinite}@keyframes ntb{50%{opacity:.25}}
+</style>
 </head>
 <body>
 <div id="rep" role="dialog" aria-modal="true" aria-labelledby="repT"><div class="box"><h2 id="repT">بلّغ عن خطأ أو بيانات ناقصة</h2>
@@ -576,14 +604,14 @@ function ntStartHTML(){if(!ntRaw('nt_assess')||ntRaw('nt_start_done'))return '';
 function ntWeekHTML(){const w=ntWeek(),ch=NT_CH[w.n%NT_CH.length],done=ntRaw('nt_ch:'+w.key)==='1';
   return '<div class="ntcard" id="ntWeek"><h2>أسبوعك</h2>'
    +'<button type="button" class="ntch'+(done?' dn':'')+'" data-ch="1"><span class="ck">'+(done?'✓':'')+'</span><span><b>تحدي الأسبوع: '+esc(ch[0])+'</b><small>'+esc(ch[1])+' دوس لما تخلّصه.</small></span></button>'
-   +'<div class="acts"><button class="pr" data-wk="share">📤 شارك ملخص أسبوعك</button><button data-wk="wa">💬 ابعته للدكتور</button><button data-wk="img">🖼 بطاقة للمشاركة</button><button data-wk="app">📲 شارك التطبيق</button></div></div>'}
+   +'<div class="acts"><button class="pr" data-wk="share">📤 شارك ملخص أسبوعك</button><button data-wk="wa">💬 ابعته للدكتور</button><button data-wk="img">🖼 بطاقة للمشاركة</button><button data-wk="app">📲 شارك التطبيق</button><button data-gen="1">📅 جهّز خطتي الأسبوعية</button></div></div>'}
 function ntNudgeHTML(){let h='';const bk=+ntRaw('nt_lastbackup')||0,now=Date.now();
   if(ntLoggedDays()>=3&&(!bk||now-bk>14*864e5))h+='<div class="ntcard ntnudge"><span style="font-size:14.5px">سجّلت كام يوم. احفظ نسخة من بياناتك عشان ما تضيعش لو غيّرت الموبايل.</span><button type="button" data-act="bBk">💾 احفظ نسخة</button></div>';
   const f=+ntRaw('nt_first')||0;
   if(f&&now-f>=7*864e5&&!ntRaw('nt_wa_week'))h+='<div class="ntcard" id="ntWaWeek"><h2>عدّى أسبوع معاك 🌿</h2><p>لو حابب تتابع مع الدكتور على حالتك، أو عندك سؤال، ابعتلنا.</p><div class="acts"><a class="pr" style="text-decoration:none;display:flex;align-items:center;justify-content:center;grid-column:1/-1;min-height:46px;border-radius:12px;background:var(--green);color:#fff" href="'+ntWaLink('أهلاً دكتور، بستخدم تطبيق Newtrition من أسبوع وعايز أستفسر')+'" target="_blank" rel="noopener" data-wk="wa7">كلمنا على واتساب</a><button type="button" data-wk="later">لاحقًا</button></div></div>';
   return h}
 function ntWaLink(t){return 'https://wa.me/'+NT_WA+'?text='+encodeURIComponent(t)}
-function ntExtraHTML(){return ntWeekHTML()+ntNudgeHTML()}
+function ntExtraHTML(){return ntGenCardHTML()+ntChatCardHTML()+ntWeekHTML()+ntNudgeHTML()}
 function ntWeekText(){const now=new Date();let days=0,kc=0;for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-i);const x=ntDay(d);if(x.n>0){days++;kc+=x.k}}
   const g=ntLd('nt_journal:goals'),wt=ntWeightLatest(),w=ntWeek(),done=ntRaw('nt_ch:'+w.key)==='1';
   let t='ملخص أسبوعي من Newtrition\n• سجّلت أكلي في '+ntAr(days)+' من ٧ أيام\n';
@@ -627,6 +655,108 @@ document.addEventListener('click',e=>{
   const a=document.createElement('a');a.id='ntWa';a.href=ntWaLink('أهلاً، أنا بستخدم تطبيق Newtrition وعايز أستفسر');a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','تواصل على واتساب');
   a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.3 5.3 0 001.1 2.8 12 12 0 004.6 4.1c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>';
   a.addEventListener('click',()=>ntEv('click_whatsapp',{src:'float'}));document.body.appendChild(a);ntWaSync(current)})();
+
+/* ===== v3.46: تجهيز خطة أسبوعية تلقائيًا من الوصفات الموجودة ===== */
+let _ntRec=null;
+async function ntRecipes(){if(_ntRec)return _ntRec;
+  const doc=new DOMParser().parseFromString(await getHtml('recipes'),'text/html'),out=[];
+  doc.querySelectorAll('.pb[id^="r"]').forEach(el=>{const t=((el.querySelector('.r-title')||{}).textContent||'').trim();
+    const mac=[...el.querySelectorAll('.macro-chip .val')].map(x=>parseFloat(x.textContent));if(!t||mac.length<4||!mac.every(isFinite))return;
+    const cat=((el.querySelector('.cat-pill')||{}).textContent||'').trim(),tg=((el.querySelector('.tags-box')||{}).textContent||'');
+    const ing=[...el.querySelectorAll('.ing-list li')].map(li=>{const sp=li.querySelectorAll('span');return{n:((sp[0]||{}).textContent||'').trim(),a:((sp[1]||{}).textContent||'').trim()}}).filter(x=>x.n);
+    out.push({id:el.id,t:t,cat:cat,tg:tg,k:mac[0],p:mac[1],c:mac[2],f:mac[3],ing:ing})});
+  _ntRec=out;return out}
+const NT_MAIN=['دجاج ولحوم','أرز ومكرونة','أسماك ومأكولات بحرية','أطباق متنوعة'],NT_SNK=['سناكس','ساندوتشات وسناكس خفيفة'],NT_SV=[0.5,0.75,1,1.25,1.5,2];
+function ntRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function ntGenPlan(R,K,o){
+  const rnd=ntRng(o.seed||Date.now()),ex=(o.ex||[]).map(x=>nrm(x)).filter(x=>x.length>1);
+  const ok=r=>{if(o.veg&&!/نباتي/.test(r.tg))return false;if(o.vegan&&!/نباتي \(فيجان\)/.test(r.tg))return false;if(o.gf&&!/خالي من الجلوتين/.test(r.tg))return false;
+    if(/زيادة وزن/.test(r.tg)&&!/دايت متوازن|عجز سعرات/.test(r.tg))return false;
+    if(ex.length){const h=nrm(r.t+' '+r.ing.map(g=>g.n).join(' '));if(ex.some(e=>h.indexOf(e)>-1))return false}return true};
+  const P=R.filter(ok),pool={b:P.filter(r=>r.cat==='فطار'&&r.k>=120&&r.k<=800),m:P.filter(r=>NT_MAIN.indexOf(r.cat)>-1&&r.k>=250&&r.k<=1100&&!/سموثي|سموذي|شيك|عصير|بودينج|كيك|بان كيك|بار |مافن|آيس|ايس/.test(r.t)),s:P.filter(r=>NT_SNK.indexOf(r.cat)>-1&&r.k>=60&&r.k<=400)};
+  ['b','m','s'].forEach(k=>{if(pool[k].length<6)throw new Error('الاختيارات دي ضيّقة قوي ومفيش وصفات كفاية. خفّف الاستثناءات أو غيّر نوع النظام.')});
+  const SL=[['b','b',.25],['s1','s',.12],['l','m',.33],['d','m',.30]],cnt={},last={};
+  const days=['السبت','الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة'].map((lb,di)=>{
+    const ch=SL.map(sl=>{const tg=K*sl[2];
+      const sc=pool[sl[1]].map(r=>{let bs=1,bc=1e9;NT_SV.forEach(v=>{const c=Math.abs(r.k*v-tg)/tg+0.1*Math.abs(v-1);if(c<bc){bc=c;bs=v}});
+        const cost=bc+0.3*(cnt[r.id]||0)+((last[r.id]!=null&&di-last[r.id]<=2)?1.5:0)-0.1*Math.min(0.4,(r.p*4)/Math.max(1,r.k))+rnd()*0.12;return{r,sv:bs,cost}}).sort((a,b)=>a.cost-b.cost);
+      const pk=sc[Math.floor(rnd()*Math.min(4,sc.length))];cnt[pk.r.id]=(cnt[pk.r.id]||0)+1;last[pk.r.id]=di;return{slot:sl[0],r:pk.r,sv:pk.sv}});
+    const tot=()=>ch.reduce((a,x)=>a+x.r.k*x.sv,0);
+    for(let it=0;it<14&&Math.abs(tot()-K)/K>0.04;it++){let best=null,bd=Math.abs(tot()-K);
+      ch.forEach(x=>{const i=NT_SV.indexOf(x.sv);[i-1,i+1].forEach(j=>{if(j<0||j>=NT_SV.length)return;const d=Math.abs(tot()-x.r.k*x.sv+x.r.k*NT_SV[j]-K);if(d<bd){bd=d;best={x,v:NT_SV[j]}}})});
+      if(!best)break;best.x.sv=best.v}
+    const meals={b:[],s1:[],l:[],s2:[],d:[]};
+    ch.forEach(x=>{const r=x.r,m=x.sv,r1=v=>Math.round(v*m*10)/10;
+      meals[x.slot].push({n:r.t,q:m!==1?'×'+m:'',k:Math.round(r.k*m),p:r1(r.p),c:r1(r.c),f:r1(r.f),rid:r.id,sv:m,
+        ing:r.ing.map(g=>{const mm=String(g.a).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).match(/^([\d.]+)\s*(.*)$/);return{n:g.n,q:mm&&isFinite(parseFloat(mm[1]))?Math.round(parseFloat(mm[1])*m*10)/10:null,u:mm?mm[2].trim():''}}).slice(0,40)})});
+    return{label:lb,meals:meals}});
+  return{nt_plan:1,name:'خطتي الأسبوعية',kcal:Math.round(K),days:days}}
+function ntGoalK(){const g=ntLd('nt_journal:goals'),m=ntLd('newtrition_selfcoach_v3_2');return g&&+g.k>0?+g.k:(m&&+m.calorieTarget>0?+m.calorieTarget:0)}
+function ntHasPlan(){const p=ntLd('nt_plan:v1');return !!(p&&p.nt_plan===1&&Array.isArray(p.days)&&p.days.some(d=>d&&d.meals&&Object.keys(d.meals).some(k=>Array.isArray(d.meals[k])&&d.meals[k].length)))}
+function ntGenCardHTML(){const k=ntGoalK();if(!k||ntHasPlan()||safeRisk().length)return '';
+  return '<div class="ntcard"><h2>جهّز أسبوعك تلقائيًا 📅</h2><p>عندك هدف '+ntAr(k)+' سعرة. نجهّزلك 7 أيام وجبات من الوصفات المصرية وقائمة تسوق جاهزة، وتعدّل فيها براحتك.</p><div class="acts"><button class="pr" data-gen="1">جهّز خطتي</button></div></div>'}
+async function ntGenOpen(){
+  const R=safeRisk();
+  if(R.length){await ntAlert('إجاباتك بتقول إن ليك حالة خاصة ('+R.map(x=>SAFE_MSG[x]).join('، ')+'). عشان كده مش هنجهّز خطة سعرات تلقائية. كلّم الدكتور أو طبيب مختص الأول وهو يظبطلك الخطة المناسبة.','مش هينفع تلقائيًا');return}
+  let m=document.getElementById('ntgen');if(!m){m=document.createElement('div');m.id='ntgen';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m)}
+  const k0=ntGoalK();
+  m.innerHTML='<div class="gb"><h2>جهّز خطتك الأسبوعية</h2><p>هنختار وجبات من وصفاتنا على قد سعراتك، وتقدر تغيّر أي وجبة بعدها.</p>'
+   +'<label for="gK">سعراتك في اليوم</label><input id="gK" type="number" inputmode="numeric" min="1200" max="4000" value="'+(k0||'')+'" placeholder="مثلًا 1800">'
+   +'<label for="gD">نوع الأكل</label><select id="gD"><option value="">عادي</option><option value="veg">نباتي (ممكن بيض وألبان)</option><option value="vegan">نباتي صرف (فيجان)</option><option value="gf">خالي من الجلوتين</option></select>'
+   +'<label for="gX">مش بحب أو ممنوع عليّ (اختياري)</label><input id="gX" type="text" placeholder="مثلًا: سمك، كبدة، جمبري"><div class="er" id="gE" role="alert"></div>'
+   +'<div class="gbt"><button type="button" id="gC">إلغاء</button><button type="button" class="pr" id="gG">جهّز الخطة</button></div><p style="font-size:12.5px;margin-top:10px">الخطة إرشاد عام للأصحاء، مش بديل عن متابعة طبية. لو عندك حساسية أكل اكتبها في الخانة اللي فوق وراجع المكوّنات بنفسك.</p></div>';
+  m.classList.add('on');
+  const close=()=>m.classList.remove('on');
+  m.querySelector('#gC').onclick=close;
+  m.querySelector('#gG').onclick=async()=>{const er=m.querySelector('#gE'),K=+m.querySelector('#gK').value;er.textContent='';
+    if(!(K>=1200&&K<=4000)){er.textContent='اكتب رقم سعرات بين 1200 و4000. أقل من كده محتاج متابعة طبيب.';return}
+    if(ntHasPlan()&&!(await ntDlg({t:'خطة جديدة؟',m:'عندك خطة أسبوعية دلوقتي. الخطة الجديدة هتحل مكانها.',b:[[false,'إلغاء'],[true,'كمّل','pr']]}))){return}
+    const b=m.querySelector('#gG');b.disabled=true;b.textContent='جاري التجهيز…';
+    try{const rec=await ntRecipes(),d=m.querySelector('#gD').value,ex=m.querySelector('#gX').value.split(/[,،\n]/).map(x=>x.trim()).filter(Boolean);
+      const plan=ntGenPlan(rec,K,{veg:d==='veg',vegan:d==='vegan',gf:d==='gf',ex:ex});
+      localStorage.setItem('nt_plan:v1',JSON.stringify(plan));ntEv('plan_generated',{k:K,d:d||'std'});
+      if(frames['my-week']){frames['my-week'].remove();delete frames['my-week']}
+      close();ntToast('الخطة جاهزة ✓ راجعها وعدّل اللي تحبه');go('my-week');
+    }catch(e){b.disabled=false;b.textContent='جهّز الخطة';er.textContent=String(e.message||e).slice(0,160)}}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-gen]'))ntGenOpen()});
+
+/* ===== v3.47: شات المساعد (محتاج سيرفر؛ بيظهر بس لو NT_CHAT_URL متظبط) ===== */
+const NT_CHAT_URL='';
+let _ntMsgs=[],_ntBusy=false;
+const NT_CRISIS=['انتحر','انتحار','هنتحر','عايز اموت','عايزه اموت','نفسي اموت','اموت نفسي','اقتل نفسي','انهي حياتي','انهى حياتي','اخلص علي نفسي','اتخلص من حياتي','مش عايز اعيش','مش عايزه اعيش','اذي نفسي','اؤذي نفسي','اجرح نفسي','suicide','kill myself'];
+function ntCrisisHit(t){const n=nrm(t).replace(/[ةه]/g,'ه');return NT_CRISIS.some(k=>n.indexOf(nrm(k).replace(/[ةه]/g,'ه'))>-1)}
+const NT_CRISIS_TXT='أنا آسف إنك بتمر بوجع بالشكل ده، وكويس إنك قلت. أنا مساعد ذكاء اصطناعي ومش هينفع أكون الدعم الكفاية لموقف زي ده.\n\nلو حياتك أو حياة حد في خطر دلوقتي: اتصل بالإسعاف على 123، أو كلّم حد قريب منك فورًا واقعد جنب ناس.\nولو محتاج حد تتكلم معاه، الخط الساخن للأمانة العامة للصحة النفسية: 16328.\n\nومعاك دكتور محمد سامي على واتساب لو حابب: 01016555232.';
+function ntChatCardHTML(){if(!NT_CHAT_URL)return '';return '<div class="ntcard"><h2>اسأل مساعد Newtrition 💬</h2><p>بتاكل من التوتر أو الزهق؟ عندك عادات أكل حاسس إنها غلط؟ اسأل واتكلم بحرية. هو ذكاء اصطناعي ومش بديل عن الدكتور.</p><div class="acts"><button class="pr" data-chat="1">ابدأ المحادثة</button></div></div>'}
+function ntChatEl(){let m=document.getElementById('ntchat');if(m)return m;m=document.createElement('div');m.id='ntchat';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','مساعد Newtrition');
+  m.innerHTML='<div class="ch"><b>مساعد Newtrition</b><button type="button" id="ntcX" aria-label="إغلاق">✕</button></div>'
+   +'<div class="cn">ده ذكاء اصطناعي مش دكتور، وكلامه إرشاد عام. رسالتك بتتبعت لسيرفر عندنا ولمزوّد الذكاء الاصطناعي عشان يرد، ومش بنحفظها. ما تكتبش اسمك أو رقمك أو بياناتك الحساسة.</div>'
+   +'<div class="cm" id="ntcM" aria-live="polite"></div>'
+   +'<form id="ntcF"><textarea id="ntcT" rows="1" maxlength="1000" placeholder="اكتب سؤالك…" aria-label="رسالتك"></textarea><button type="submit" id="ntcS">إرسال</button></form>';
+  document.body.appendChild(m);
+  m.querySelector('#ntcX').onclick=()=>m.classList.remove('on');
+  m.querySelector('#ntcF').onsubmit=e=>{e.preventDefault();ntChatSend()};
+  m.querySelector('#ntcT').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ntChatSend()}});
+  m.addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('on')});
+  m.addEventListener('click',e=>{const q=e.target.closest('[data-q2]');if(q){document.getElementById('ntcT').value=q.dataset.q2;ntChatSend()}});
+  return m}
+function ntChatAdd(role,text,cls){const box=document.getElementById('ntcM'),d=document.createElement('div');d.className='mb '+(cls||role);d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+function ntChatOpen(){const m=ntChatEl();m.classList.add('on');ntEv('chat_open');const box=document.getElementById('ntcM');
+  if(!box.children.length){ntChatAdd('a','أهلًا 🌿 اسألني عن الأكل وعاداتك، أو احكيلي لو بتاكل من التوتر أو الزهق من غير جوع. اختار سؤال أو اكتب بكلامك:');
+    const q=document.createElement('div');q.className='qk';q.innerHTML=['باكل من الزهق أو التوتر','مش بقدر أبطّل سناكس بالليل','بحس بذنب بعد الأكل','مش عارف أفرّق بين الجوع والزهق'].map(x=>'<button type="button" data-q2="'+x+'">'+x+'</button>').join('');box.appendChild(q)}
+  setTimeout(()=>{try{document.getElementById('ntcT').focus()}catch(e){}},50)}
+async function ntChatSend(){if(_ntBusy)return;const ta=document.getElementById('ntcT'),txt=ta.value.trim();if(!txt)return;
+  const qk=document.querySelector('#ntcM .qk');if(qk)qk.remove();ta.value='';ntChatAdd('u',txt);
+  if(ntCrisisHit(txt)){ntChatAdd('a',NT_CRISIS_TXT,'c');ntEv('chat_crisis');return}
+  _ntMsgs.push({role:'user',content:txt});_ntBusy=true;document.getElementById('ntcS').disabled=true;
+  const w=ntChatAdd('a','…');w.innerHTML='<span class="ntdot">●</span> <span class="ntdot" style="animation-delay:.2s">●</span> <span class="ntdot" style="animation-delay:.4s">●</span>';
+  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),35000);
+    const r=await fetch(NT_CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:_ntMsgs.slice(-12)}),signal:ctl.signal});clearTimeout(to);
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.reply){w.textContent=j.reply;if(j.crisis)w.className='mb c';_ntMsgs.push({role:'assistant',content:j.reply});ntEv('chat_reply')}
+    else{_ntMsgs.pop();w.textContent=r.status===429?(j.error==='busy'?'المساعد مشغول جدًا النهارده. جرّب بكرة، أو كلّمنا على واتساب 01016555232.':'استنى شوية وجرّب تاني (فيه حد أقصى للرسائل في الساعة).'):'حصلت مشكلة ومقدرتش أرد دلوقتي. جرّب بعد شوية أو كلّمنا على واتساب 01016555232.'}
+  }catch(e){_ntMsgs.pop();w.textContent=navigator.onLine===false?'مفيش نت دلوقتي. المساعد محتاج اتصال.':'مقدرتش أوصل للمساعد. جرّب تاني بعد شوية.'}
+  _ntBusy=false;document.getElementById('ntcS').disabled=false;const box=document.getElementById('ntcM');box.scrollTop=box.scrollHeight;ta.focus()}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-chat]'))ntChatOpen()});
 function buildHome(){
   let h='<div class="wrap"><div class="hello"><h1>أهلًا بيك 👋</h1><p>'+esc(new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}))+'</p></div>';
   h+='<div id="ntStartW">'+ntStartHTML()+'</div>'+todayHTML()+'<div id="ntExtra">'+ntExtraHTML()+'</div>';
